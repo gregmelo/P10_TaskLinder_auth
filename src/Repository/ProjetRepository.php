@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Employe;
 use App\Entity\Projet;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -16,28 +17,36 @@ class ProjetRepository extends ServiceEntityRepository
         parent::__construct($registry, Projet::class);
     }
 
-    //    /**
-    //     * @return Projet[] Returns an array of Projet objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('p.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * Récupère les projets accessibles par un utilisateur
+     * 
+     * - Si l'utilisateur est ROLE_ADMIN : tous les projets non archivés
+     * - Sinon : uniquement les projets dont il est membre
+     * 
+     * @param Employe $user L'utilisateur connecté
+     * @return Projet[] Liste des projets accessibles
+     */
+    public function findAccessibleByUser(Employe $user): array
+    {
+        // Si l'utilisateur est admin, retourner tous les projets non archivés
+        if (in_array('ROLE_ADMIN', $user->getRoles())) {
+            return $this->createQueryBuilder('p')
+                ->where('p.estArchive = :archived')
+                ->setParameter('archived', false)
+                ->orderBy('p.titre', 'ASC')
+                ->getQuery()
+                ->getResult();
+        }
 
-    //    public function findOneBySomeField($value): ?Projet
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        // Sinon, retourner uniquement les projets dont l'utilisateur est membre
+        return $this->createQueryBuilder('p')
+            ->innerJoin('p.membres', 'm')           // Jointure avec la table des membres
+            ->where('m.id = :userId')               // Filtre sur l'ID de l'utilisateur
+            ->andWhere('p.estArchive = :archived')  // Projets non archivés uniquement
+            ->setParameter('userId', $user->getId())
+            ->setParameter('archived', false)
+            ->orderBy('p.titre', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

@@ -646,3 +646,37 @@ div#current-user .avatar {
         padding: 13px;
     }
 }
+
+/* ============================================
+   PAGE D'ERREUR 403
+   ============================================ */
+
+.error-icon {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.error-icon i {
+    font-size: 80px;
+    color: #E14343;
+}
+
+.error-user-info {
+    font-size: 14px !important;
+    opacity: 0.8;
+    margin-top: 10px !important;
+}
+
+.error-user-info strong {
+    color: #fff;
+}
+
+a.button.register-button {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+a.button.register-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}

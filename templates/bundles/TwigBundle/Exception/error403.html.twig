@@ -1,0 +1,28 @@
+{% extends 'auth/base-logout.html.twig' %}
+
+{% block title %}Accès refusé - TaskLinker{% endblock %}
+
+{% block body %}
+    <div class="error-icon">
+        <i class="fas fa-ban"></i>
+    </div>
+
+    <h1>Erreur 403</h1>
+    <p class="subtitle">Accès refusé</p>
+
+    <p>Vous n'avez pas les autorisations nécessaires pour accéder à cette page.</p>
+
+    {% if app.user %}
+        <p class="error-user-info">
+            Connecté en tant que <strong>{{ app.user.prenom }} {{ app.user.nom }}</strong>
+        </p>
+    {% endif %}
+
+    <a href="{{ path('app_home') }}" class="button login-button">
+        <i class="fas fa-home"></i> Retour à l'accueil
+    </a>
+    <div class="separator"><hr>ou<hr></div>
+    <a href="javascript:history.back()" class="button register-button">
+        <i class="fas fa-arrow-left"></i> Page précédente
+    </a>
+{% endblock %}

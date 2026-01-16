@@ -12,8 +12,11 @@ final class HomeController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(ProjetRepository $projetRepository): Response
     {
-        //ont récupère tout les projets non archivés
-        $projets = $projetRepository->findBy(['estArchive' => false], ['titre' => 'ASC']);
+        // On récupère l'utilisateur connecté
+        $user = $this->getUser();
+
+        // On récupère les projets accessibles selon le rôle
+        $projets = $projetRepository->findAccessibleByUser($user);
 
         return $this->render('home/index.html.twig', [
             'projets' => $projets,

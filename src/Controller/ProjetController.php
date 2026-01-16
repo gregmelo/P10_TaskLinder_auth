@@ -43,13 +43,15 @@ final class ProjetController extends AbstractController
     #[Route('/projet/{id}', name: 'app_projet_fiche')]
     public function show(Projet $projet, TacheRepository $tacheRepository): Response
     {
-        // === NOUVELLE LOGIQUE : VÉRIFICATION DU STATUT ARCHIVÉ ===
-    if ($projet->isEstArchive()) { 
-        
-        return $this->render('projet/archived.html.twig', [
-            'page_title' => 'Projet Archivé',
-        ], new Response(null, Response::HTTP_FORBIDDEN));
-    }
+        // Vérification de l'accès via le Voter
+        $this->denyAccessUnlessGranted('PROJET_VIEW', $projet);
+
+        // Vérification du statut archivé
+        if ($projet->isEstArchive()) { 
+            return $this->render('projet/archived.html.twig', [
+                'page_title' => 'Projet Archivé',
+            ], new Response(null, Response::HTTP_FORBIDDEN));
+        }
 
         // $taches = $projet->getTaches(); // Cette méthode existe grâce à l'ORM
         $taches = $tacheRepository->findByProjetSortedByDeadline($projet->getId());
@@ -75,12 +77,15 @@ final class ProjetController extends AbstractController
     #[Route('/projet/{id}/edit', name: 'app_projet_edit')]
     public function edit(Projet $projet, Request $request, EntityManagerInterface $entityManager): Response
     {
-        // === NOUVELLE LOGIQUE : VÉRIFICATION DU STATUT ARCHIVÉ ===
-    if ($projet->isEstArchive()) {
-        return $this->render('projet/archived.html.twig', [
-            'page_title' => 'Projet Archivé',
-        ], new Response(null, Response::HTTP_FORBIDDEN));
-    }
+        // Vérification de l'accès via le Voter (seuls les ADMIN peuvent éditer)
+        $this->denyAccessUnlessGranted('PROJET_EDIT', $projet);
+
+        // Vérification du statut archivé
+        if ($projet->isEstArchive()) {
+            return $this->render('projet/archived.html.twig', [
+                'page_title' => 'Projet Archivé',
+            ], new Response(null, Response::HTTP_FORBIDDEN));
+        }
 
         // Projet $projet récupère l'entité existante
         $form = $this->createForm(ProjetType::class, $projet);
@@ -104,6 +109,9 @@ final class ProjetController extends AbstractController
     #[Route('/projet/{id}/archive', name: 'app_projet_archive')]
     public function archive(Projet $projet, EntityManagerInterface $entityManager): Response
     {
+        // Vérification de l'accès via le Voter (seuls les ADMIN peuvent archiver)
+        $this->denyAccessUnlessGranted('PROJET_EDIT', $projet);
+
         // Archivage (n'apparaît plus dans la liste)
         $projet->setEstArchive(true); 
         $entityManager->flush();

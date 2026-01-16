@@ -21,6 +21,10 @@ final class TacheController extends AbstractController
     {
         // $projetId est automatiquement converti en objet Projet par le Param Converter (en le renommant Projet $projet)
         $projet = $projetId; 
+
+        // Vérification de l'accès au projet via le Voter
+        $this->denyAccessUnlessGranted('PROJET_VIEW', $projet);
+
         $tache = new Tache();
 
         // Si un statut initial est passé dans l'URL (par ex. en cliquant sur "Ajouter" dans la colonne "Doing")
@@ -62,6 +66,9 @@ final class TacheController extends AbstractController
         // Le Param Converter récupère la tâche
         $projet = $tache->getProjet();
 
+        // Vérification de l'accès au projet via le Voter
+        $this->denyAccessUnlessGranted('PROJET_VIEW', $projet);
+
         // Crée le formulaire en passant le projet pour le filtre des membres
         $form = $this->createForm(TacheType::class, $tache, ['projet' => $projet]);
 
@@ -88,6 +95,9 @@ final class TacheController extends AbstractController
     {
         // Le Param Converter récupère la tâche
         $projet = $tache->getProjet();
+
+        // Vérification de l'accès au projet via le Voter
+        $this->denyAccessUnlessGranted('PROJET_VIEW', $projet);
         
         // Suppression de la tâche
         $entityManager->remove($tache);
