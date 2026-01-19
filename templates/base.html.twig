@@ -32,14 +32,27 @@
                 <header>
                     <div id="current-user">
                         {% if app.user %}
-                        <a
-                            href="{{ path('app_logout') }}"
-                            class="avatar"
-                            title="Se déconnecter"
-                        >
-                            {{ app.user.prenom | first | upper
-                            }}{{ app.user.nom | first | upper }}
-                        </a>
+                        <div class="user-menu">
+                            <button class="avatar" id="user-menu-toggle" title="Menu utilisateur">
+                                {{ app.user.prenom | first | upper }}{{ app.user.nom | first | upper }}
+                            </button>
+                            <div class="user-dropdown" id="user-dropdown">
+                                <div class="user-info">
+                                    <strong>{{ app.user.prenom }} {{ app.user.nom }}</strong>
+                                    <span>{{ app.user.email }}</span>
+                                </div>
+                                <hr>
+                                <a href="{{ path('app_2fa_setup') }}">
+                                    <i class="fas fa-shield-alt"></i> Double authentification
+                                    {% if app.user.totpEnabled %}
+                                    <span class="badge-enabled"><i class="fas fa-check"></i></span>
+                                    {% endif %}
+                                </a>
+                                <a href="{{ path('app_logout') }}" class="logout-link">
+                                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                                </a>
+                            </div>
+                        </div>
                         {% endif %}
                     </div>
                     {% block header_content %} {% include
@@ -69,6 +82,27 @@
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
         <script src="{{ asset('js/select.js') }}"></script>
         <script src="{{ asset('js/confirm.js') }}"></script>
+
+        {# Script pour le menu utilisateur #}
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const toggle = document.getElementById('user-menu-toggle');
+                const dropdown = document.getElementById('user-dropdown');
+                
+                if (toggle && dropdown) {
+                    toggle.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        dropdown.classList.toggle('show');
+                    });
+                    
+                    document.addEventListener('click', function(e) {
+                        if (!dropdown.contains(e.target)) {
+                            dropdown.classList.remove('show');
+                        }
+                    });
+                }
+            });
+        </script>
 
         {% block javascripts %}{% endblock %}
     </body>

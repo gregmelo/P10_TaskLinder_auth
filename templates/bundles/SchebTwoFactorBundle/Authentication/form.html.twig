@@ -1,0 +1,56 @@
+{% extends 'auth/base-logout.html.twig' %}
+
+{% block title %}Vérification 2FA - TaskLinker{% endblock %}
+
+{% block body %}
+    <div class="twofa-icon">
+        <i class="fas fa-shield-alt"></i>
+    </div>
+
+    <h1>Vérification en 2 étapes</h1>
+    <p class="subtitle">Sécurité renforcée</p>
+
+    {% if authenticationError %}
+        <p class="error-login">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</p>
+    {% endif %}
+
+    <p>Ouvrez votre application <strong>Google Authenticator</strong> et entrez le code à 6 chiffres.</p>
+
+    <form method="post" action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}">
+        <div class="form-group">
+            <label for="_auth_code">Code de vérification</label>
+            <input 
+                type="text" 
+                name="{{ authCodeParameterName }}" 
+                id="_auth_code" 
+                class="form-control code-input" 
+                placeholder="000000"
+                autocomplete="one-time-code"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="6"
+                required 
+                autofocus
+            >
+        </div>
+
+        {% if isCsrfProtectionEnabled %}
+            <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+        {% endif %}
+
+        {% if displayTrustedOption %}
+            <div class="form-check">
+                <input type="checkbox" name="{{ trustedParameterName }}" id="_trusted" class="form-check-input">
+                <label for="_trusted" class="form-check-label">Faire confiance à cet appareil</label>
+            </div>
+        {% endif %}
+
+        <button type="submit" class="button">
+            <i class="fas fa-check"></i> Vérifier
+        </button>
+    </form>
+
+    <a href="{{ logoutPath }}" class="link-logout">
+        <i class="fas fa-sign-out-alt"></i> Annuler et se déconnecter
+    </a>
+{% endblock %}

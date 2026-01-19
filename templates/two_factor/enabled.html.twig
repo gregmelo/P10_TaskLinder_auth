@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ page_title }} - TaskLinker{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <h1>{{ page_title }}</h1>
+</div>
+
+<div class="twofa-enabled-container">
+    <div class="status-card success">
+        <div class="status-icon">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h2>Double authentification activée</h2>
+        <p>Votre compte est protégé par la double authentification.</p>
+        <p class="status-detail">
+            <i class="fas fa-check-circle"></i> 
+            À chaque connexion, vous devrez entrer un code depuis Google Authenticator.
+        </p>
+    </div>
+
+    <div class="danger-zone">
+        <h3><i class="fas fa-exclamation-triangle"></i> Zone de danger</h3>
+        <p>Désactiver la double authentification rendra votre compte moins sécurisé.</p>
+        
+        <form method="post" action="{{ path('app_2fa_disable') }}" 
+              onsubmit="return confirm('Êtes-vous sûr de vouloir désactiver la double authentification ?');">
+            <button type="submit" class="button button-danger">
+                <i class="fas fa-times"></i> Désactiver la double authentification
+            </button>
+        </form>
+    </div>
+
+    <a href="{{ path('app_home') }}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+    </a>
+</div>
+
+<style>
+    .twofa-enabled-container {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+
+    .status-card {
+        text-align: center;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+    }
+
+    .status-card.success {
+        background: linear-gradient(135deg, #27ae60, #1C5B50);
+        color: #fff;
+    }
+
+    .status-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+
+    .status-card h2 {
+        margin: 0 0 10px;
+    }
+
+    .status-detail {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .danger-zone {
+        background: #fff5f5;
+        border: 1px solid #e74c3c;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .danger-zone h3 {
+        color: #e74c3c;
+        margin-bottom: 10px;
+    }
+
+    .danger-zone p {
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .button-danger {
+        background: #e74c3c !important;
+        color: #fff !important;
+    }
+
+    .button-danger:hover {
+        background: #c0392b !important;
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 30px;
+        color: #666;
+        text-align: center;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ page_title }} - TaskLinker{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <h1>{{ page_title }}</h1>
+</div>
+
+<div class="twofa-setup-container">
+    <div class="twofa-instructions">
+        <h2><i class="fas fa-mobile-alt"></i> Configuration de Google Authenticator</h2>
+        
+        <ol class="setup-steps">
+            <li>
+                <strong>Téléchargez l'application</strong><br>
+                Installez <em>Google Authenticator</em> sur votre smartphone 
+                (<a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank">Android</a> / 
+                <a href="https://apps.apple.com/app/google-authenticator/id388497605" target="_blank">iOS</a>)
+            </li>
+            <li>
+                <strong>Scannez le QR code</strong><br>
+                Ouvrez l'application et scannez le QR code ci-dessous
+            </li>
+            <li>
+                <strong>Entrez le code</strong><br>
+                Saisissez le code à 6 chiffres affiché dans l'application pour activer le 2FA
+            </li>
+        </ol>
+    </div>
+
+    <div class="qr-code-section">
+        <div class="qr-code-container">
+            {# Génération du QR code en base64 via un service externe ou JavaScript #}
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={{ qrCodeContent|url_encode }}" 
+                 alt="QR Code pour Google Authenticator" 
+                 width="200" 
+                 height="200">
+        </div>
+
+        <p class="manual-entry">
+            <strong>Entrée manuelle :</strong><br>
+            Si vous ne pouvez pas scanner le QR code, entrez cette clé manuellement :
+        </p>
+        <div class="secret-key-display">
+            <code>{{ secret }}</code>
+            <button type="button" class="copy-btn" onclick="navigator.clipboard.writeText('{{ secret }}')">
+                <i class="fas fa-copy"></i>
+            </button>
+        </div>
+    </div>
+
+    <form method="post" action="{{ path('app_2fa_enable') }}" class="enable-form">
+        <div class="form-group">
+            <label for="code">Code de vérification</label>
+            <input type="text" 
+                   name="code" 
+                   id="code" 
+                   class="form-control code-input-setup" 
+                   placeholder="000000"
+                   inputmode="numeric"
+                   pattern="[0-9]*"
+                   maxlength="6"
+                   required 
+                   autofocus>
+        </div>
+        <button type="submit" class="button button-submit">
+            <i class="fas fa-check"></i> Activer la double authentification
+        </button>
+    </form>
+
+    <a href="{{ path('app_home') }}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+    </a>
+</div>
+
+<style>
+    .twofa-setup-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+
+    .twofa-instructions h2 {
+        color: #1C5B50;
+        margin-bottom: 20px;
+    }
+
+    .setup-steps {
+        text-align: left;
+        padding-left: 20px;
+    }
+
+    .setup-steps li {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .qr-code-section {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .qr-code-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        display: inline-block;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .manual-entry {
+        margin-top: 20px;
+        color: #666;
+    }
+
+    .secret-key-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .secret-key-display code {
+        background: #f5f5f5;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-family: monospace;
+        letter-spacing: 2px;
+    }
+
+    .copy-btn {
+        background: #1C5B50;
+        color: #fff;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .copy-btn:hover {
+        background: #164a42;
+    }
+
+    .enable-form {
+        margin-top: 30px;
+    }
+
+    .code-input-setup {
+        text-align: center;
+        font-size: 24px !important;
+        font-weight: 700;
+        letter-spacing: 8px;
+        max-width: 200px;
+        margin: 0 auto 20px;
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 30px;
+        color: #666;
+    }
+</style>
+{% endblock %}
