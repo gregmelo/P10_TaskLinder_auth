@@ -12,10 +12,29 @@ use App\Entity\StatusEnum;
 use Symfony\Component\HttpFoundation\Request;
 use Doctrine\ORM\EntityManagerInterface;
 
-
+/**
+ * Contrôleur de gestion des tâches.
+ *
+ * Permet de créer, modifier et supprimer les tâches associées aux projets.
+ * L'accès est contrôlé par le ProjetVoter en vérifiant l'appartenance au projet.
+ *
+ * @author TaskLinder
+ */
 final class TacheController extends AbstractController
 {
-// Route de création de tâche, prend le projet ID et un statut initial (optionnel)
+    /**
+     * Crée une nouvelle tâche pour un projet.
+     *
+     * Permet de créer une tâche avec un statut initial optionnel.
+     * La tâche ne peut être assignée qu'aux membres du projet.
+     *
+     * @param Projet                 $projetId       Le projet parent (récupéré via ParamConverter)
+     * @param Request                $request        La requête HTTP
+     * @param EntityManagerInterface $entityManager  Le gestionnaire d'entités Doctrine
+     * @param string|null            $initialStatut  Le statut initial de la tâche (optionnel)
+     *
+     * @return Response La réponse HTTP avec le formulaire ou une redirection vers la fiche projet
+     */
     #[Route('/tache/{projetId}/new/{initialStatut}', name: 'app_tache_add', defaults: ['initialStatut' => null])]
     public function add(Projet $projetId, Request $request, EntityManagerInterface $entityManager, ?string $initialStatut): Response
     {
@@ -59,7 +78,18 @@ final class TacheController extends AbstractController
         ]);
     }
 
-    // Route de modification/affichage de tâche, prend l'ID de la tâche
+    /**
+     * Édite une tâche existante.
+     *
+     * Permet de modifier le titre, la description, la deadline, le statut
+     * et l'assignation d'une tâche. L'assignation est limitée aux membres du projet.
+     *
+     * @param Tache                  $tache         La tâche à modifier (récupérée via ParamConverter)
+     * @param Request                $request       La requête HTTP
+     * @param EntityManagerInterface $entityManager Le gestionnaire d'entités Doctrine
+     *
+     * @return Response La réponse HTTP avec le formulaire ou une redirection vers la fiche projet
+     */
     #[Route('/tache/{id}', name: 'app_tache_edit')]
     public function edit(Tache $tache, Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -89,8 +119,17 @@ final class TacheController extends AbstractController
             'page_title' => $tache->getTitre(),
         ]);
     }
-
-    #[Route('/tache/{id}/delete', name: 'app_tache_delete', methods: ['GET', 'POST'])]
+    /**
+     * Supprime une tâche.
+     *
+     * La suppression est définitive. L'utilisateur doit avoir accès au projet
+     * pour pouvoir supprimer une de ses tâches.
+     *
+     * @param Tache                  $tache         La tâche à supprimer (récupérée via ParamConverter)
+     * @param EntityManagerInterface $entityManager Le gestionnaire d'entités Doctrine
+     *
+     * @return Response Une redirection vers la fiche projet avec un message de confirmation
+     */    #[Route('/tache/{id}/delete', name: 'app_tache_delete', methods: ['GET', 'POST'])]
     public function delete(Tache $tache, EntityManagerInterface $entityManager): Response
     {
         // Le Param Converter récupère la tâche

@@ -10,8 +10,26 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use function Zenstruck\Foundry\faker;
 
+/**
+ * Fixtures pour le chargement des données de test.
+ *
+ * Crée un jeu de données complet pour le développement et les tests :
+ * - 4 statuts d'employés (CDI, CDD, Stagiaire, Alternant)
+ * - 2 chefs de projet (ROLE_ADMIN) et 13 collaborateurs (ROLE_USER)
+ * - 5 projets avec des membres aléatoires
+ * - 100 tâches réparties sur les projets
+ *
+ * @author TaskLinder
+ */
 class AppFixtures extends Fixture
 {
+    /**
+     * Charge les fixtures en base de données.
+     *
+     * @param ObjectManager $manager Le gestionnaire d'entités Doctrine
+     *
+     * @return void
+     */
     public function load(ObjectManager $manager): void
     {
         // 0. Création des Statuts d'employé (s'ils n'existent pas)

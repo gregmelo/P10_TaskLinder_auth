@@ -11,15 +11,39 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+/**
+ * Contrôleur de gestion de l'authentification à deux facteurs (2FA).
+ *
+ * Permet aux utilisateurs d'activer, configurer et désactiver
+ * l'authentification TOTP (Time-based One-Time Password).
+ *
+ * @author TaskLinder
+ */
 #[Route('/profil')]
 #[IsGranted('ROLE_USER')]
 class TwoFactorController extends AbstractController
 {
+    /**
+     * Constructeur du contrôleur.
+     *
+     * @param TotpAuthenticatorInterface $totpAuthenticator Service d'authentification TOTP
+     * @param EntityManagerInterface     $entityManager     Gestionnaire d'entités Doctrine
+     */
     public function __construct(
         private TotpAuthenticatorInterface $totpAuthenticator,
         private EntityManagerInterface $entityManager
     ) {}
 
+    /**
+     * Affiche la page de configuration du 2FA.
+     *
+     * Si le 2FA est déjà activé, affiche le statut.
+     * Sinon, génère un secret TOTP et affiche le QR code pour configuration.
+     *
+     * @param Request $request La requête HTTP
+     *
+     * @return Response La réponse HTTP avec la vue de configuration ou de statut
+     */
     #[Route('/2fa', name: 'app_2fa_setup')]
     public function setup(Request $request): Response
     {
@@ -50,6 +74,16 @@ class TwoFactorController extends AbstractController
         ]);
     }
 
+    /**
+     * Active l'authentification à deux facteurs.
+     *
+     * Vérifie le code TOTP saisi par l'utilisateur. Si valide,
+     * active le 2FA pour son compte.
+     *
+     * @param Request $request La requête HTTP contenant le code de vérification
+     *
+     * @return Response Une redirection avec un message de succès ou d'erreur
+     */
     #[Route('/2fa/enable', name: 'app_2fa_enable', methods: ['POST'])]
     public function enable(Request $request): Response
     {
@@ -70,6 +104,15 @@ class TwoFactorController extends AbstractController
         return $this->redirectToRoute('app_2fa_setup');
     }
 
+    /**
+     * Désactive l'authentification à deux facteurs.
+     *
+     * Supprime le secret TOTP et désactive le 2FA pour l'utilisateur.
+     *
+     * @param Request $request La requête HTTP
+     *
+     * @return Response Une redirection vers la page de configuration avec confirmation
+     */
     #[Route('/2fa/disable', name: 'app_2fa_disable', methods: ['POST'])]
     public function disable(Request $request): Response
     {

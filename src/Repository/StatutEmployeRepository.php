@@ -8,9 +8,18 @@ use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @extends ServiceEntityRepository<StatutEmploye>
+ *
+ * Repository pour la gestion des statuts d'employés en base de données.
+ *
+ * @author TaskLinder
  */
 class StatutEmployeRepository extends ServiceEntityRepository
 {
+    /**
+     * Constructeur du repository.
+     *
+     * @param ManagerRegistry $registry Le registre Doctrine
+     */
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, StatutEmploye::class);

@@ -15,8 +15,25 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 
+/**
+ * Formulaire de création et d'édition d'une tâche.
+ *
+ * Permet de définir le titre, la description, la deadline, le statut
+ * et l'assignation d'une tâche. L'assignation est limitée aux membres
+ * du projet auquel appartient la tâche.
+ *
+ * @author TaskLinder
+ */
 class TacheType extends AbstractType
 {
+    /**
+     * Construit le formulaire de tâche.
+     *
+     * @param FormBuilderInterface $builder Le constructeur de formulaire
+     * @param array<string, mixed> $options Les options du formulaire (inclut 'projet' pour filtrer les membres)
+     *
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $projet = $options['projet'] ?? null;
@@ -56,6 +73,13 @@ class TacheType extends AbstractType
             ]);
     }
 
+    /**
+     * Configure les options par défaut du formulaire.
+     *
+     * @param OptionsResolver $resolver Le résolveur d'options
+     *
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

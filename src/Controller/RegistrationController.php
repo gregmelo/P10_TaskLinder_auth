@@ -12,6 +12,14 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
+/**
+ * Contrôleur d'inscription des utilisateurs.
+ *
+ * Gère l'inscription de nouveaux employés avec validation
+ * et hashage sécurisé des mots de passe.
+ *
+ * @author TaskLinder
+ */
 final class RegistrationController extends AbstractController
 {
     /**

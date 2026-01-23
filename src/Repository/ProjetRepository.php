@@ -9,9 +9,19 @@ use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @extends ServiceEntityRepository<Projet>
+ *
+ * Repository pour la gestion des projets en base de données.
+ * Inclut des méthodes personnalisées pour le filtrage par utilisateur.
+ *
+ * @author TaskLinder
  */
 class ProjetRepository extends ServiceEntityRepository
 {
+    /**
+     * Constructeur du repository.
+     *
+     * @param ManagerRegistry $registry Le registre Doctrine
+     */
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Projet::class);

@@ -8,14 +8,33 @@ use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @extends ServiceEntityRepository<Tache>
+ *
+ * Repository pour la gestion des tâches en base de données.
+ * Inclut des méthodes personnalisées pour le tri par deadline.
+ *
+ * @author TaskLinder
  */
 class TacheRepository extends ServiceEntityRepository
 {
+    /**
+     * Constructeur du repository.
+     *
+     * @param ManagerRegistry $registry Le registre Doctrine
+     */
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Tache::class);
     }
 
+    /**
+     * Récupère les tâches d'un projet triées par deadline.
+     *
+     * Les tâches sans deadline sont placées à la fin de la liste.
+     *
+     * @param int $projetId L'identifiant du projet
+     *
+     * @return Tache[] Liste des tâches triées
+     */
     public function findByProjetSortedByDeadline(int $projetId): array
     {
         return $this->createQueryBuilder('t')

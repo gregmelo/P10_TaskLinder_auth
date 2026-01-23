@@ -13,10 +13,24 @@ use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
-
-
+/**
+ * Formulaire d'édition d'un employé.
+ *
+ * Permet de modifier les informations d'un employé existant :
+ * nom, prénom, email, date d'entrée, statut contractuel et rôle.
+ *
+ * @author TaskLinder
+ */
 class EmployeType extends AbstractType
 {
+    /**
+     * Construit le formulaire d'édition d'employé.
+     *
+     * @param FormBuilderInterface $builder Le constructeur de formulaire
+     * @param array<string, mixed> $options Les options du formulaire
+     *
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -50,6 +64,13 @@ class EmployeType extends AbstractType
         ;
     }
 
+    /**
+     * Configure les options par défaut du formulaire.
+     *
+     * @param OptionsResolver $resolver Le résolveur d'options
+     *
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

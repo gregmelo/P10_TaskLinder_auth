@@ -7,6 +7,14 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+/**
+ * Entité représentant un projet.
+ *
+ * Un projet contient des tâches et peut avoir plusieurs membres (employés).
+ * Les projets peuvent être archivés pour ne plus apparaître dans la liste active.
+ *
+ * @author TaskLinder
+ */
 #[ORM\Entity(repositoryClass: ProjetRepository::class)]
 class Projet
 {
@@ -41,16 +49,33 @@ class Projet
         $this->membres = new ArrayCollection();
     }
 
+    /**
+     * Récupère l'identifiant unique du projet.
+     *
+     * @return int|null L'identifiant ou null si non persisté
+     */
     public function getId(): ?int
     {
         return $this->id;
     }
 
+    /**
+     * Récupère le titre du projet.
+     *
+     * @return string|null Le titre du projet
+     */
     public function getTitre(): ?string
     {
         return $this->titre;
     }
 
+    /**
+     * Définit le titre du projet.
+     *
+     * @param string $titre Le nouveau titre
+     *
+     * @return static L'instance courante pour le chaînage
+     */
     public function setTitre(string $titre): static
     {
         $this->titre = $titre;
@@ -58,11 +83,23 @@ class Projet
         return $this;
     }
 
+    /**
+     * Vérifie si le projet est archivé.
+     *
+     * @return bool|null True si le projet est archivé
+     */
     public function isEstArchive(): ?bool
     {
         return $this->estArchive;
     }
 
+    /**
+     * Définit le statut d'archivage du projet.
+     *
+     * @param bool $estArchive True pour archiver le projet
+     *
+     * @return static L'instance courante pour le chaînage
+     */
     public function setEstArchive(bool $estArchive): static
     {
         $this->estArchive = $estArchive;
@@ -78,6 +115,13 @@ class Projet
         return $this->taches;
     }
 
+    /**
+     * Ajoute une tâche au projet.
+     *
+     * @param Tache $tach La tâche à ajouter
+     *
+     * @return static L'instance courante pour le chaînage
+     */
     public function addTach(Tache $tach): static
     {
         if (!$this->taches->contains($tach)) {
@@ -88,6 +132,13 @@ class Projet
         return $this;
     }
 
+    /**
+     * Retire une tâche du projet.
+     *
+     * @param Tache $tach La tâche à retirer
+     *
+     * @return static L'instance courante pour le chaînage
+     */
     public function removeTach(Tache $tach): static
     {
         if ($this->taches->removeElement($tach)) {
@@ -108,6 +159,13 @@ class Projet
         return $this->membres;
     }
 
+    /**
+     * Ajoute un membre au projet.
+     *
+     * @param Employe $membre L'employé à ajouter comme membre
+     *
+     * @return static L'instance courante pour le chaînage
+     */
     public function addMembre(Employe $membre): static
     {
         if (!$this->membres->contains($membre)) {
@@ -117,6 +175,13 @@ class Projet
         return $this;
     }
 
+    /**
+     * Retire un membre du projet.
+     *
+     * @param Employe $membre L'employé à retirer
+     *
+     * @return static L'instance courante pour le chaînage
+     */
     public function removeMembre(Employe $membre): static
     {
         $this->membres->removeElement($membre);

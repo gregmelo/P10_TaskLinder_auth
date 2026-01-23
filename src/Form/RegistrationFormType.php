@@ -15,8 +15,26 @@ use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
 
+/**
+ * Formulaire d'inscription d'un nouvel employé.
+ *
+ * Gère la création de compte avec validation des données :
+ * - Nom et prénom obligatoires
+ * - Email valide et unique
+ * - Mot de passe sécurisé (8+ caractères, majuscule, minuscule, chiffre, spécial)
+ *
+ * @author TaskLinder
+ */
 class RegistrationFormType extends AbstractType
 {
+    /**
+     * Construit le formulaire d'inscription.
+     *
+     * @param FormBuilderInterface $builder Le constructeur de formulaire
+     * @param array<string, mixed> $options Les options du formulaire
+     *
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -67,6 +85,13 @@ class RegistrationFormType extends AbstractType
         ;
     }
 
+    /**
+     * Configure les options par défaut du formulaire.
+     *
+     * @param OptionsResolver $resolver Le résolveur d'options
+     *
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

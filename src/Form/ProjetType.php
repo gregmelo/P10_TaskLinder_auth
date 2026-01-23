@@ -10,8 +10,24 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * Formulaire de création et d'édition d'un projet.
+ *
+ * Permet de définir le titre du projet et d'inviter des membres
+ * parmi les employés existants.
+ *
+ * @author TaskLinder
+ */
 class ProjetType extends AbstractType
 {
+    /**
+     * Construit le formulaire de projet.
+     *
+     * @param FormBuilderInterface $builder Le constructeur de formulaire
+     * @param array<string, mixed> $options Les options du formulaire
+     *
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -28,6 +44,13 @@ class ProjetType extends AbstractType
                 ;
     }
 
+    /**
+     * Configure les options par défaut du formulaire.
+     *
+     * @param OptionsResolver $resolver Le résolveur d'options
+     *
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

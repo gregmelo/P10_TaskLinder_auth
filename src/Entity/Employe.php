@@ -14,6 +14,14 @@ use Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface;
 use Scheb\TwoFactorBundle\Model\Totp\TotpConfigurationInterface;
 use Scheb\TwoFactorBundle\Model\Totp\TotpConfiguration;
 
+/**
+ * Entité représentant un employé de l'application.
+ *
+ * Implémente les interfaces de sécurité Symfony pour l'authentification
+ * et le bundle Scheb pour l'authentification à deux facteurs (TOTP).
+ *
+ * @author TaskLinder
+ */
 #[ORM\Entity(repositoryClass: EmployeRepository::class)]
 #[UniqueEntity(fields: ['email'], message: 'Un compte existe déjà avec cet e-mail.')]
 class Employe implements UserInterface, PasswordAuthenticatedUserInterface, TwoFactorInterface
