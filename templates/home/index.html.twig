@@ -2,8 +2,8 @@
 {% extends 'base.html.twig' %} 
 {% block title %}Liste des projets - TaskLinker{% endblock %} {% block body %}
 <div id="projects-container">
-    {# Boucle sur la variable 'projets' passée par le contrôleur #} {% for
-    projet in projets %}
+    {# Boucle sur la variable 'projets' passée par le contrôleur #} 
+    {% for projet in projets %}
     <article class="card-project">
         {# Lien vers la fiche du projet #}
         <a href="{{ path('app_projet_fiche', { id: projet.id }) }}">
